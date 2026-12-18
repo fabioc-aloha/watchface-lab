@@ -33,6 +33,7 @@
   footer{max-width:1080px;margin:0 auto;padding:16px 20px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   footer a{color:var(--cyan)}
 </style>
+<script src="https://tracker.correax.com/client/v1/tracker.js" data-site-key="watchface-lab" data-consent-mode="eu-opt-in"></script>
 </head>
 <body>
 <header><img src="banner.svg" alt="Watchface Lab - CorreaX"></header>
@@ -269,5 +270,12 @@
   and the builder live in the <a href="https://github.com/fabioc-aloha/watchface-lab">project repository</a>.
   Faces are Photos faces with no complications; artwork is generated in-house.
 </footer>
+<aside id="analytics-choice" aria-label="Analytics preferences" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:720px;margin:auto;padding:12px 16px;border:1px solid #475569;border-radius:4px;background:#0f172a;color:#f8fafc;box-shadow:0 8px 24px rgba(0,0,0,.3);font:14px/1.5 system-ui,sans-serif" hidden>
+<span id="analytics-status">Optional analytics record public page paths only. They never include query strings, referrer, or identity.</span>
+<button type="button" id="analytics-allow" style="margin-left:8px;padding:4px 8px">Allow analytics</button>
+<button type="button" id="analytics-decline" style="margin-left:4px;padding:4px 8px">Decline</button>
+<button type="button" id="analytics-withdraw" style="margin-left:8px;padding:4px 8px" hidden>Stop analytics</button>
+</aside>
+<script src="client/tracker-bootstrap.js?v=hosted-1"></script>
 </body>
 </html>
