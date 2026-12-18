@@ -263,3 +263,36 @@ as a defect.
   after any full-tree push (see section 4 history in the project
   log: the template entered one early commit and was removed,
   history rewritten, before the repo was shared anywhere).
+
+## 13. The contrast investigation (2026-12-18, G and H test series)
+
+Fabio reported the time hard to read on most faces. Two test
+series on his Ultra 4 isolated the causes:
+
+- The time renders in a frosted "glass" style that tints from the
+  artwork under it. On a flat saturated color (the Britto yellow
+  band) the tint matches the background and the digits vanish.
+  Over busy multicolor art the frost goes pale and reads better.
+- Test series G: editing face.json's `time-color` slot
+  (glass_01, plain.plain, slot removed) changed nothing visible.
+  The slot is ignored on import.
+- Test series H: Images.plist `preferredTimeLayout.scale` DOES
+  control the layout a manufactured face opens in. Measured map:
+  0 = Small (top), 1 = Medium (top, template default),
+  2 = Large (top), 3 = X-Large stacked (left). There is NO
+  bottom single-line layout in this face type; position is
+  dynamic around the subject. An earlier "time low" gallery
+  conversion was reverted on this evidence.
+- Consequences baked into the builder (optional third argument,
+  the preferred scale): clean-top faces open at Medium, the
+  Britto faces at Large with their top bands recolored to deep
+  navy (a Britto staple) so the frosted time reads, and the
+  stacked compositions (Einstein, Robot Eye, Rock Legend,
+  Cherry Blossom) open at X-Large stacked with dark or clean
+  left columns (Einstein's yellow field was recolored navy for
+  the same reason).
+- Still open: the editor offers a solid Time Color picker
+  (per a watchOS 26 guide). One reference export with a solid
+  color set would reveal the exact face.json vocabulary; the
+  G series suggests import ignores the slot, so expectations
+  are low, but the test is cheap and definitive.

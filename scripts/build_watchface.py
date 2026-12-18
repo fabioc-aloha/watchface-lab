@@ -85,6 +85,8 @@ def main():
     sbio = io.BytesIO(); snap.save(sbio, format="PNG"); snap_bytes = sbio.getvalue()
 
     pl = walk_replace(plistlib.loads(zin.read("Resources/Images.plist")), old_id, new_id)
+    if len(sys.argv) > 3:
+        pl["imageList"][0]["preferredTimeLayout"]["scale"] = int(sys.argv[3])
     plist_bytes = plistlib.dumps(pl, fmt=plistlib.FMT_BINARY)
 
     with zipfile.ZipFile(out_path, "w") as zout:
