@@ -12,6 +12,13 @@ make the faces yourself.
 
 **Live gallery: https://fabioc-aloha.github.io/watchface-lab/** - 27 faces in 7 themes with one-tap .watchface downloads, served from this repo's gh-pages branch. Verified live 2026-12-18; GitHub Pages serves the files as application/octet-stream and iOS installs them anyway (the Apple MIME type turned out not to be required in practice).
 
+<img src="assets/preview-ai-theme-framed.jpg" alt="AI Theme face in a real Apple Watch Ultra frame" width="240">
+
+*The AI Theme face in a real Ultra frame. The gallery uses the same
+framed preview for every face (frame mockup: CityPNG, keyed and
+composited by `scripts/` tooling; the keyed frame lives in
+`assets/frame-ultra-starlight.png`).*
+
 ## How it works
 
 There are two production paths, both ending in a real `.watchface`:
