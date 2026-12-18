@@ -1,0 +1,36 @@
+{
+  "brand": {
+    "label": "WATCHFACE LAB",
+    "subLabel": " \u00b7 CORREAX"
+  },
+  "colors": {
+    "background": "#060B18",
+    "accent1": "#0E5A8A",
+    "accent2": "#22B8F0",
+    "accent3": "#F5C15C",
+    "title": "#FFFFFF",
+    "subtitle": "#B8C7D9",
+    "brandLabel": "#22B8F0",
+    "brandSubLabel": "#7E93AB",
+    "watermark": "#FFFFFF"
+  },
+  "mark": {
+    "path": "assets/mark-watch.png",
+    "width": 170,
+    "height": 170,
+    "x": 990,
+    "y": 30
+  },
+  "watermarks": [
+    "LAB",
+    "FACES",
+    "DOCS",
+    "BUILD"
+  ],
+  "watermarkDescriptions": {
+    "LAB": "Project overview and lab notes",
+    "FACES": "Finished face releases",
+    "DOCS": "Documentation",
+    "BUILD": "Builder and tooling"
+  }
+}

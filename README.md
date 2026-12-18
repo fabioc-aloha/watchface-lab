@@ -1,5 +1,7 @@
 # Watchface Lab
 
+![Banner](assets/banner-watchface-lab.svg)
+
 Fabio Correa's project for making real Apple Watch faces that install as
 `.watchface` files and stay on the watch, with no gallery app, no
 App Store face app, and no 1-hour fade.

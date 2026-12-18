@@ -1,0 +1,5 @@
+{
+  "brand": {"primary": "#22B8F0", "primaryDark": "#060B18", "primaryLight": "#EAF6FF", "muted": "#8FA6BC"},
+  "gradient": ["#0E5A8A", "#22B8F0", "#F5C15C"],
+  "typography": {"fontStack": "Segoe UI, Helvetica, Arial, sans-serif", "textOnDark": "#FFFFFF", "textOnLight": "#12233A"}
+}
