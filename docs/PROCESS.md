@@ -296,3 +296,36 @@ series on his Ultra 4 isolated the causes:
   color set would reveal the exact face.json vocabulary; the
   G series suggests import ignores the slot, so expectations
   are low, but the test is cheap and definitive.
+
+## 14. Complications, collections, and solid time colors (2026-12-18)
+
+Three reference exports from Fabio's own editor work moved the
+lab again:
+
+- **Complications are transplantable.** His "Contrast" export
+  (our robot face + his edits) carried Calendar (top) and
+  Battery (bottom). The encoding lives in face.json
+  `complications` plus metadata.json `complications_bundle_ids`,
+  `complications_names`, and `complication_sample_templates`
+  (Battery needs a CLKComplicationTemplateUtilitarianSmallFlat
+  sample with a "100%" text provider). Test J (Ai-Core-Pulse +
+  the transplanted encoding) installed with both complications
+  live: builder support confirmed.
+- **Collections are multi-entry plists.** His "Collection"
+  export holds 10 photos in one face: imageList with 10 entries,
+  8 layout codes per photo (ll, lr, mb, mt, sb, st, xsb, xst),
+  masks only where depth applies, preferredTimeLayout
+  {alignment 1, scale 3}. Same Parmesan bundle, content still
+  "manual". Buildable with the same recipe, more entries.
+- **Solid time colors exist and render.** The Collection export
+  carries `time-color: standard.red`, set in the editor's Time
+  Color picker, and his My Faces screenshot shows it rendering
+  as true solid red. The G series never tested the standard
+  family (only glass and plain variants, which import ignores).
+  Tests L1/L2 (standard.white / standard.black on the yellow
+  Britto band) are the remaining confirmation.
+- **Einstein verdict:** the bright pop version failed contrast
+  in every layout and recolor. The fix that worked (Test K,
+  confirmed installed) is the dark-pattern composition: portrait
+  low-right, near-black everywhere else. It replaced the pop
+  version in the gallery.
