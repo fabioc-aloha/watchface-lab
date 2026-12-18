@@ -194,10 +194,14 @@ Per face:
 - Whether iOS accepts a manufactured face on a phone that never
   had the template's photo is implied by test F (fresh ID,
   nothing to resolve) but only tested on Fabio's phone.
-- Hosting: a public page serving these files needs the
-  `application/vnd.apple.watchface` MIME type. The Popular Faces
-  Space is the gallery front-end; wiring its download buttons to
-  lab-built files is the obvious next step.
+- Hosting: RESOLVED 2026-12-18. The gallery lives at
+  https://fabioc-aloha.github.io/watchface-lab/ (gh-pages branch
+  of this repo, five themes). GitHub Pages serves .watchface as
+  application/octet-stream, and iOS installs from it regardless;
+  Apple's recommended MIME type is not required in practice.
+  Pages was enabled by Fabio in repo Settings (the API token
+  lacks the Pages permission, 403). The Popular Faces Space can
+  still link the gallery as its download source.
 
 ## 10. Inventory (2026-12-18)
 
