@@ -24,6 +24,15 @@ There are two production paths, both ending in a real `.watchface`:
    **Status: built and structurally verified, install test on a real
    iPhone/Watch still pending.**
 
+## Documentation
+
+- `docs/PROCESS.md` - the full story and the exact procedure:
+  the problem, the dead galleries, the reverse engineering, the
+  A-F test series, the rules, troubleshooting, open questions
+- `docs/WATCHFACE-STRUCTURE.md` - the .watchface file anatomy
+- `docs/PHOTO-FACE-DESIGN.md` - Time Size layouts, nudging
+  Dynamic, and the proportion rules
+
 ## Layout
 
 - `artwork/` - source images, composed at the Ultra frame ratio
