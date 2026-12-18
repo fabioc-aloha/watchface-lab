@@ -252,9 +252,11 @@ as a defect.
   27 faces, 7 themes (AI, Tech, Places, Holidays, Icons, Nature,
   Britto), favicon and Apple touch icon live.
 - Faces: 27 manufactured (all install-verified as a class by the
-  A-F recipe; AI Theme and Emerald Forest confirmed on the watch;
-  Robot Eye and Rock Legend spot-checks pending). Bowtie Portrait
-  (official path, working, and the template source).
+  A-F recipe; confirmed on the watch or in My Faces since: AI
+  Theme, Emerald Forest, Ai-Core-Pulse with complications,
+  Ai-Starfield-Mind with complications on-wrist, Einstein Dark;
+  Robot Eye and Rock Legend spot-checks pending). Bowtie
+  Portrait (official path, working, and the template source).
 - Companion Space: Popular Faces (Muse Space) with the native
   recipes, photo artworks, and design guides.
 - Test files A-F are kept locally under `tests/`, out of git.
@@ -287,15 +289,12 @@ series on his Ultra 4 isolated the causes:
   the preferred scale): clean-top faces open at Medium, the
   Britto faces at Large with their top bands recolored to deep
   navy (a Britto staple) so the frosted time reads, and the
-  stacked compositions (Einstein, Robot Eye, Rock Legend,
-  Cherry Blossom) open at X-Large stacked with dark or clean
-  left columns (Einstein's yellow field was recolored navy for
-  the same reason).
-- Still open: the editor offers a solid Time Color picker
-  (per a watchOS 26 guide). One reference export with a solid
-  color set would reveal the exact face.json vocabulary; the
-  G series suggests import ignores the slot, so expectations
-  are low, but the test is cheap and definitive.
+  stacked compositions (Robot Eye, Rock Legend, Cherry Blossom)
+  open at X-Large stacked with dark or clean left columns.
+  Einstein first got the same navy recolor, then failed anyway
+  and was replaced by a dark composition (section 14).
+- The editor's solid Time Color picker turned out to be the
+  real lever after all: section 14 (the standard.* family).
 
 ## 14. Complications, collections, and solid time colors (2026-12-18)
 
@@ -323,7 +322,11 @@ lab again:
   as true solid red. The G series never tested the standard
   family (only glass and plain variants, which import ignores).
   Tests L1/L2 (standard.white / standard.black on the yellow
-  Britto band) are the remaining confirmation.
+  Britto band) were built and sent; before their verdict came
+  back, Fabio's own editor-set red faces (the Collection export
+  and a Britto Garden he set himself) had already proved the
+  standard family renders solid, and red shipped (section 15).
+  L1/L2 stand as unneeded.
 - **Einstein verdict:** the bright pop version failed contrast
   in every layout and recolor. The fix that worked (Test K,
   confirmed installed) is the dark-pattern composition: portrait
@@ -338,4 +341,33 @@ Tech-Circuit-Board, Halloween Moon, New Year Fireworks, Einstein
 Dark); skipped on stacked layouts, bright skies, and busy or
 bright bottoms. Gallery cards carry a CALENDAR + BATTERY tag.
 
-Red time approved and shipped (2026-12-18): Fabio set red on Britto Garden in the editor himself, liked it, and approved baking it in. The builder accepts a `red` token that sets the time-color slot to standard.red; all four Britto faces were rebuilt at Large with red and published. Gallery previews for all 27 faces now carry a stamped render of the time as the face actually displays it (red for Britto, stacked for the three X-Large faces, date and battery on the nine complication faces), so the gallery shows the real look instead of bare art.
+
+## 15. Red shipped, stamped previews, and the collection test (2026-12-18)
+
+- **Red time approved and shipped.** Fabio set red on Britto
+  Garden in the editor himself, liked it, and approved baking
+  it in. The builder accepts a `red` token that sets the
+  time-color slot to standard.red (it composes with the `comp`
+  token). All four Britto faces were rebuilt at Large with red
+  and published to the gallery, replacing the glass versions.
+  Spec lines read "LARGE, RED ON THE DARK BAND".
+- **On-wrist confirmation.** Fabio's photo of Ai-Starfield-Mind
+  on his wrist shows the date, the time, and 33% battery: the
+  real value, not the file's 100% sample, so the transplanted
+  complications are fully live. His My Faces screenshot also
+  shows Starfield and Core Pulse installed with complications,
+  beside his own red-time Britto Garden.
+- **Stamped previews.** Gallery previews for all 27 faces now
+  carry a render of the time as the face actually displays it,
+  stamped onto the framed preview (red for Britto, stacked 10
+  over 09 for the three X-Large faces, date and battery on the
+  nine complication faces), generated from each face's own
+  no_borders_snapshot so the preview matches the shipped file.
+  The gallery shows the real look instead of bare art.
+- **Test M collection (built, awaiting verdict).** One
+  .watchface cycling the 9 complication faces, each cloned
+  from the proven single-face entry with fresh identity,
+  artwork-derived masks, top layout, and Calendar + Battery.
+  Structurally verified (9 plist entries, 36 bases, 27 masks,
+  every reference resolves); install verdict pending. If it
+  cycles, collection support gets formalized in the builder.

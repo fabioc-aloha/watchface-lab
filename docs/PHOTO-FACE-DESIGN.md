@@ -11,7 +11,7 @@ There is no Top/Bottom position switch. The options are:
 | --- | --- |
 | Dynamic | Auto: size, position and tint chosen from the image itself |
 | X-Large | Stacked, hour over minutes, down the left side |
-| Large | Single line, big, low / bottom center |
+| Large | Single line, big, at the top |
 | Medium | Single line, top, image zooms in tighter |
 | Small | Single line, small, top center |
 
@@ -23,7 +23,7 @@ Dynamic reads the composition. Design for the layout you want:
   stacked X-Large on the left (Fabio's Freddy bow-tie photo).
 - **Clean sky / empty band on top** nudges it to a top layout
   (his Lisbon rooftops photo, lime time in the blue sky).
-- **Calm dark band at the bottom** supports the Large low layout
+- **There is no bottom layout.** A later test series (PROCESS.md section 13) proved the single-line sizes all sit at the top; position is dynamic around the subject. A calm band belongs at the TOP.
   (his Freddy grin photo, time across the plain chest/fur).
 
 Time color is sampled from the image. Pick the palette with the

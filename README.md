@@ -34,7 +34,11 @@ There are two production paths, both ending in a real `.watchface`:
    exact rendered sizes, with artwork-derived masks and a fresh
    identity per face. **Status: SOLVED and install-verified
    2026-12-18** (test series A-F, see `docs/PROCESS.md`). Every
-   gallery face below was made this way.
+   gallery face below was made this way. Builder options: a
+   preferred scale (0 Small, 1 Medium, 2 Large, 3 X-Large
+   stacked), a `comp` token (Calendar top + Battery bottom,
+   on the 9 faces whose layout fits), and a `red` token (solid
+   standard.red time, on the Britto faces).
 
 ## Documentation
 
@@ -60,12 +64,12 @@ There are two production paths, both ending in a real `.watchface`:
 | Face | File | Notes |
 | --- | --- | --- |
 | **AI** | | |
-| AI Theme | `faces/AI-Theme.watchface` | Glowing neural network, clean dark top. The first manufactured face |
-| Neural Bloom | `faces/Ai-Neural-Bloom.watchface` | Luminous neural-network flower, cyan and violet on black |
-| Core Pulse | `faces/Ai-Core-Pulse.watchface` | Glowing processor core with orbiting data rings |
-| Starfield Mind | `faces/Ai-Starfield-Mind.watchface` | Brain-shaped constellation over deep space |
+| AI Theme | `faces/AI-Theme.watchface` | Glowing neural network, clean dark top. The first manufactured face. Calendar + Battery |
+| Neural Bloom | `faces/Ai-Neural-Bloom.watchface` | Luminous neural-network flower, cyan and violet on black. Calendar + Battery |
+| Core Pulse | `faces/Ai-Core-Pulse.watchface` | Glowing processor core with orbiting data rings. Calendar + Battery |
+| Starfield Mind | `faces/Ai-Starfield-Mind.watchface` | Brain-shaped constellation over deep space. Calendar + Battery; confirmed on-wrist with live battery |
 | **Tech** | | |
-| Circuit Board | `faces/Tech-Circuit-Board.watchface` | Macro board, glowing cyan traces, gold chip |
+| Circuit Board | `faces/Tech-Circuit-Board.watchface` | Macro board, glowing cyan traces, gold chip. Calendar + Battery |
 | Data Stream | `faces/Tech-Data-Stream.watchface` | Fiber-optic light streams flowing upward |
 | Robot Eye | `faces/Tech-Robot-Eye.watchface` | Android profile, brushed metal, one cyan eye. Smaller file (dark art); install spot-check pending |
 | Neon Nights | `faces/Neon-Nights.watchface` | Rain-slick neon street, abstract light only |
@@ -76,23 +80,23 @@ There are two production paths, both ending in a real `.watchface`:
 | Rio Carnival | `faces/Places-Rio-Carnival.watchface` | Sugarloaf and the bay, warm carnival color |
 | **Holidays** | | |
 | Christmas Glow | `faces/Holidays-Christmas-Glow.watchface` | Cozy tree, warm lights, snow, dark blue night |
-| Halloween Moon | `faces/Holidays-Halloween-Moon.watchface` | Full moon, haunted house, bats, dark purple |
-| New Year Fireworks | `faces/Holidays-NewYear-Fireworks.watchface` | Gold and magenta bursts over a skyline |
+| Halloween Moon | `faces/Holidays-Halloween-Moon.watchface` | Full moon, haunted house, bats, dark purple. Calendar + Battery |
+| New Year Fireworks | `faces/Holidays-NewYear-Fireworks.watchface` | Gold and magenta bursts over a skyline. Calendar + Battery |
 | **Icons** | | |
-| Einstein Pop | `faces/Icons-Einstein-Pop.watchface` | Pop-art Einstein on a clean yellow field |
+| Einstein Pop | `faces/Icons-Einstein-Pop.watchface` | Pop-art Einstein low on the right over near-black (the bright yellow version failed contrast and was replaced). Calendar + Battery |
 | Rock Legend | `faces/Icons-Rock-Legend.watchface` | Guitarist silhouette in stage smoke. Smaller file (dark art); install spot-check pending |
 | Golden Age Star | `faces/Icons-Golden-Age-Star.watchface` | 1950s Hollywood glamour illustration |
 | **Nature** | | |
-| Ocean Depth | `faces/Ocean-Depth.watchface` | Luminous teal wave, dark calm top |
+| Ocean Depth | `faces/Ocean-Depth.watchface` | Luminous teal wave, dark calm top. Calendar + Battery |
 | Emerald Forest | `faces/Emerald-Forest.watchface` | Misty canopy, god rays, glowing stream. Downloaded from the gallery and installed 2026-12-18 |
 | Desert Dunes | `faces/Nature-Desert-Dunes.watchface` | Golden wind-curved dunes, clean warm sky |
 | Alpine Peak | `faces/Nature-Alpine-Peak.watchface` | Snowy peak and pine slopes at dawn |
 | Cherry Blossom | `faces/Nature-Cherry-Blossom.watchface` | Blossom branches and petals over a calm pond |
 | **Britto** | | |
-| Britto Heart | `faces/Britto-Heart.watchface` | Patterned pop heart under a bold yellow field |
-| Britto Cat | `faces/Britto-Cat.watchface` | Patchwork cat under clean turquoise |
-| Britto Butterfly | `faces/Britto-Butterfly.watchface` | Checkerboard wings under bold coral |
-| Britto Garden | `faces/Britto-Garden.watchface` | Smiling flowers and striped fish under sky blue |
+| Britto Heart | `faces/Britto-Heart.watchface` | Patterned pop heart under a deep navy band, solid red time at Large |
+| Britto Cat | `faces/Britto-Cat.watchface` | Patchwork cat under a deep navy band, solid red time at Large |
+| Britto Butterfly | `faces/Britto-Butterfly.watchface` | Checkerboard wings under a deep navy band, solid red time at Large |
+| Britto Garden | `faces/Britto-Garden.watchface` | Smiling flowers and striped fish under a deep navy band, solid red time at Large |
 | **Official path** | | |
 | Bowtie Portrait | (Fabio's own export) | Dog portrait, stacked time on the empty left. Working on Fabio's Ultra 4, and the template source |
 
@@ -105,7 +109,10 @@ text, subjects correct. 27 of 27 pass.
 - Source: the `gh-pages` branch of this repo (static HTML, no
   build step, `.nojekyll`). The site files are assembled in a
   staging folder: `index.html`, `banner.svg`, `previews/<Face>.jpg`
-  (410x502 crops of the artwork), `faces/<Face>.watchface`, icons.
+  (the face's own snapshot composited into a real Ultra frame,
+  stamped with the time as the face renders it: red on Britto,
+  stacked on the X-Large faces, date and battery on the
+  complication faces), `faces/<Face>.watchface`, icons.
 - Icons: `favicon.ico` (16/32/48), `favicon-16x16.png`,
   `favicon-32x32.png`, `apple-touch-icon.png` (180x180) and
   `icon-192.png`, all rendered from `assets/mark-watch.png` (a crop
@@ -137,6 +144,11 @@ as of 2026-12-18; Buddywatch down, Watchfacely 404).
 - A manufactured face needs real gradient masks and a fresh
   identity per face, or Apple rejects it or previews the wrong
   photo. The full recipe is in `docs/PROCESS.md` section 6.
+- The glass time tint vanishes on flat saturated art. Fixes that
+  work: dark art under the time, a navy band, or a solid
+  `standard.*` time color (the glass and plain slot values are
+  ignored on import). Details in `docs/PROCESS.md` sections
+  13-15.
 - File size is a weak health signal only: dark artwork compresses
   small (Robot Eye 1.29 MB, Rock Legend 1.40 MB) without being
   broken.

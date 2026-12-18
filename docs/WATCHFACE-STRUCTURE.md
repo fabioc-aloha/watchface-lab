@@ -24,6 +24,20 @@ compressed. No code, and no signature folder was found in this export.
 - `customization`: content = manual, position = dynamic,
   typeface = modern, style = natural, numerals = style 1,
   time color slot = `time.glass_05`
+- Time color families (measured 2026-12-18): `time.glass_*` and
+  `plain.*` are ignored on import (the glass tint always wins).
+  The `standard.*` family (e.g. `standard.red`, from the editor's
+  Time Color picker) renders as a true solid color. The builder's
+  `red` token writes `standard.red`.
+- Complications (optional, transplantable): a `complications`
+  block in face.json (top/bottom app + descriptor) plus
+  metadata.json `complications_bundle_ids`,
+  `complications_names`, and `complication_sample_templates`
+  (Battery needs a UtilitarianSmallFlat sample with a "100%"
+  text provider). The builder's `comp` token writes the proven
+  Calendar-top + Battery-bottom pair.
+- Collections: multiple imageList entries in one file (one per
+  photo, 8 layout codes each) cycle on the watch; same bundle.
 - `customData`: per-slot style entries (plain / tritone / standard.red)
 
 ## metadata.json
@@ -46,6 +60,12 @@ base file:
 Source photo was 1280x1664. All crops have aspect 0.8214, matching
 the 552x672 renders and the Ultra's 410x502 frame.
 
+The plist also carries `preferredTimeLayout` per face: `scale`
+selects the layout the face opens in. Measured map (test series
+H): 0 = Small (top), 1 = Medium (top), 2 = Large (top),
+3 = X-Large stacked (left). No bottom single-line layout exists
+in this face type. The builder's third argument sets it.
+
 Conclusions:
 
 1. Time Size does not just change the font. The system re-crops the
@@ -57,19 +77,24 @@ Conclusions:
 
 ## Hosting / installing
 
-- Serve with MIME type `application/vnd.apple.watchface`
-  (per Apple developer documentation, "Sharing an Apple Watch face").
+- Apple documents the MIME type `application/vnd.apple.watchface`
+  ("Sharing an Apple Watch face"). In practice GitHub Pages
+  serves the files as application/octet-stream and iOS installs
+  them anyway (verified 2026-12-18).
 - On the paired iPhone: tap the file/link, Allow, Watch app opens,
   Add to My Faces. The face then lives in the normal carousel,
   permanently, with no app running.
 
-## Open questions
+## Open questions (updated after the A-F series)
 
-- Does iOS validate anything beyond structure (checksums, the
-  plist's localIdentifier, crop consistency) on install? Unknown
-  until the first rebuilt file is install-tested.
-- Do the snapshot PNGs need to match the bases for install, or are
-  they preview-only? Assumed preview-only, regenerated anyway.
+- Validation beyond structure: yes, in effect. Degenerate masks
+  are rejected and the plist identity steers the gallery preview
+  (see the rebuild recipe below). No checksum or signature has
+  been observed.
+- Snapshots are preview-only; regenerated ones install fine.
+- Still open: whether a top-only complication encodes cleanly
+  (both-off and both-on are the only observed states), and the
+  full standard.* color vocabulary beyond red, white, black.
 
 ## The rebuild recipe (solved 2026-12-18, test series A-F)
 
