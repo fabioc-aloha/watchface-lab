@@ -337,3 +337,5 @@ Ai-Core-Pulse, Ai-Neural-Bloom, Ai-Starfield-Mind, Ocean-Depth,
 Tech-Circuit-Board, Halloween Moon, New Year Fireworks, Einstein
 Dark); skipped on stacked layouts, bright skies, and busy or
 bright bottoms. Gallery cards carry a CALENDAR + BATTERY tag.
+
+Red time approved and shipped (2026-12-18): Fabio set red on Britto Garden in the editor himself, liked it, and approved baking it in. The builder accepts a `red` token that sets the time-color slot to standard.red; all four Britto faces were rebuilt at Large with red and published. Gallery previews for all 27 faces now carry a stamped render of the time as the face actually displays it (red for Britto, stacked for the three X-Large faces, date and battery on the nine complication faces), so the gallery shows the real look instead of bare art.

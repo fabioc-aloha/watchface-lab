@@ -93,9 +93,14 @@ def main():
     # (bottom) complications, transplanted from a genuine editor
     # export (verified live in Test J, 2026-12-18).
     face_bytes = meta_bytes = None
+    if "red" in sys.argv[4:]:
+        import json as _json
+        fj = _json.loads(zin.read("face.json"))
+        fj["customization"]["color"]["slots"]["time-color"] = "standard.red"
+        face_bytes = _json.dumps(fj, separators=(",", ":")).encode()
     if len(sys.argv) > 4 and sys.argv[4] == "comp":
         import json as _json, time as _time
-        fj = _json.loads(zin.read("face.json"))
+        fj = _json.loads(face_bytes) if face_bytes is not None else _json.loads(zin.read("face.json"))
         fj["complications"] = {
             "top": {"app": "com.apple.DateComplicationsHost",
                     "descriptor": {"containerBundleIdentifier": "com.apple.DateComplicationsHost",
