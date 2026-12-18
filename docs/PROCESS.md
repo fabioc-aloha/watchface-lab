@@ -329,3 +329,11 @@ lab again:
   confirmed installed) is the dark-pattern composition: portrait
   low-right, near-black everywhere else. It replaced the pop
   version in the gallery.
+
+Complications rollout (same day, Fabio's call: only where the
+layout fits): the builder gained a `comp` argument. Applied to 9
+faces whose top and bottom zones are both dark or calm (AI Theme,
+Ai-Core-Pulse, Ai-Neural-Bloom, Ai-Starfield-Mind, Ocean-Depth,
+Tech-Circuit-Board, Halloween Moon, New Year Fireworks, Einstein
+Dark); skipped on stacked layouts, bright skies, and busy or
+bright bottoms. Gallery cards carry a CALENDAR + BATTERY tag.

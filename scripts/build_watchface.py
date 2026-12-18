@@ -89,6 +89,33 @@ def main():
         pl["imageList"][0]["preferredTimeLayout"]["scale"] = int(sys.argv[3])
     plist_bytes = plistlib.dumps(pl, fmt=plistlib.FMT_BINARY)
 
+    # Optional 4th argument "comp": bake in Calendar (top) + Battery
+    # (bottom) complications, transplanted from a genuine editor
+    # export (verified live in Test J, 2026-12-18).
+    face_bytes = meta_bytes = None
+    if len(sys.argv) > 4 and sys.argv[4] == "comp":
+        import json as _json, time as _time
+        fj = _json.loads(zin.read("face.json"))
+        fj["complications"] = {
+            "top": {"app": "com.apple.DateComplicationsHost",
+                    "descriptor": {"containerBundleIdentifier": "com.apple.DateComplicationsHost",
+                                   "kind": "com.apple.CalendarWidget.CalendarDateComplication",
+                                   "extensionBundleIdentifier": "com.apple.DateComplicationsHost.DateComplications"},
+                    "type": 56,
+                    "extension": "com.apple.DateComplicationsHost"},
+            "bottom": {"app": "battery"}}
+        face_bytes = _json.dumps(fj, separators=(",", ":")).encode()
+        md = _json.loads(zin.read("metadata.json"))
+        md["complications_bundle_ids"] = {"bottom": "com.apple.nanotimekit.battery",
+                                          "top": "com.apple.DateComplicationsHost"}
+        md["complications_names"] = {"top": "Calendar", "bottom": "Battery"}
+        md["complication_sample_templates"] = {"bottom": {
+            "metadata": {}, "creationDate": _time.time(),
+            "textProvider": {"class": "CLKSimpleTextProvider", "text": "100%"},
+            "class": "CLKComplicationTemplateUtilitarianSmallFlat",
+            "sdkVersion": 0, "version": 30000}}
+        meta_bytes = _json.dumps(md, separators=(",", ":")).encode()
+
     with zipfile.ZipFile(out_path, "w") as zout:
         for i in infos:
             data = zin.read(i.filename)
@@ -97,6 +124,8 @@ def main():
             elif i.filename == "snapshot.png": data = snap_bytes
             elif i.filename == "no_borders_snapshot.png": data = nob_bytes
             elif i.filename == "Resources/Images.plist": data = plist_bytes
+            elif i.filename == "face.json" and face_bytes is not None: data = face_bytes
+            elif i.filename == "metadata.json" and meta_bytes is not None: data = meta_bytes
             elif "/mask_" in i.filename:
                 data = masks[i.filename.split("mask_")[1].split("_")[0]]
             ni = zipfile.ZipInfo(name, date_time=i.date_time)
