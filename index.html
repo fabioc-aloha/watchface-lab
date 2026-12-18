@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchface Lab - Real Apple Watch Faces</title>
+<meta name="description" content="Real Apple Watch faces that install as .watchface files and stay on the watch. No gallery app, no 1-hour fade.">
+<style>
+  :root{--bg:#060B18;--card:#0C1626;--line:#1D2F47;--text:#F2F7FC;--muted:#8FA6BC;--cyan:#22B8F0;--gold:#F5C15C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{max-width:1080px;margin:0 auto;padding:28px 20px 4px}
+  header img{width:100%;height:auto;display:block;border-radius:10px}
+  .intro{max-width:1080px;margin:0 auto;padding:18px 20px 6px}
+  .intro p{color:var(--muted);font-size:17px;line-height:1.55;max-width:720px}
+  .grid{max-width:1080px;margin:0 auto;padding:14px 20px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+  .frame{width:150px;height:184px;margin:2px auto 12px;border-radius:34px;border:5px solid #2A3950;overflow:hidden;background:#000}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .card h2{font-size:18px;margin:6px 0 4px}
+  .card p{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 6px;min-height:58px}
+  .spec{font-size:12px;color:var(--gold);letter-spacing:.02em;margin-bottom:12px}
+  .dl{display:inline-block;background:var(--cyan);color:#04263B;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14px}
+  .dl:active{opacity:.85}
+  section.how{max-width:1080px;margin:0 auto;padding:6px 20px 10px}
+  section.how h2{font-size:20px}
+  section.how ol{color:var(--muted);line-height:1.65;padding-left:20px;max-width:720px}
+  footer{max-width:1080px;margin:0 auto;padding:16px 20px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<header><img src="banner.svg" alt="Watchface Lab - CorreaX"></header>
+<div class="intro">
+  <p>Real Apple Watch faces, manufactured by Watchface Lab. Each one is a genuine
+  <strong>.watchface</strong> file: tap Download on your iPhone, tap Add, and it lives in your
+  normal face carousel permanently. No gallery app, no subscription, no 1-hour fade.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="frame"><img src="previews/AI-Theme.jpg" alt="AI Theme preview"></div>
+    <h2>AI Theme</h2>
+    <p>A glowing neural network over deep navy, with a calm dark sky kept clear for the time. The lab's first manufactured face.</p>
+    <div class="spec">TIME SIZE: MEDIUM OR DYNAMIC, TOP</div>
+    <a class="dl" href="faces/AI-Theme.watchface" download>Download .watchface</a>
+  </div>
+  <div class="card">
+    <div class="frame"><img src="previews/Lisbon-Golden-Hour.jpg" alt="Lisbon Golden Hour preview"></div>
+    <h2>Lisbon Golden Hour</h2>
+    <p>Terracotta rooftops, a yellow tram and the Tagus at sunset, under a clean golden sky that leaves the top open for the time.</p>
+    <div class="spec">TIME SIZE: MEDIUM, TOP IN THE SKY</div>
+    <a class="dl" href="faces/Lisbon-Golden-Hour.watchface" download>Download .watchface</a>
+  </div>
+  <div class="card">
+    <div class="frame"><img src="previews/Ocean-Depth.jpg" alt="Ocean Depth preview"></div>
+    <h2>Ocean Depth</h2>
+    <p>A luminous teal wave curling through deep blue water. Dark and calm at the top, all the energy below.</p>
+    <div class="spec">TIME SIZE: MEDIUM OR DYNAMIC, TOP</div>
+    <a class="dl" href="faces/Ocean-Depth.watchface" download>Download .watchface</a>
+  </div>
+  <div class="card">
+    <div class="frame"><img src="previews/Emerald-Forest.jpg" alt="Emerald Forest preview"></div>
+    <h2>Emerald Forest</h2>
+    <p>Misty canopy light above an ancient mossy forest, ferns and god rays over a small glowing stream. The calm one.</p>
+    <div class="spec">TIME SIZE: MEDIUM, TOP IN THE MIST</div>
+    <a class="dl" href="faces/Emerald-Forest.watchface" download>Download .watchface</a>
+  </div>
+  <div class="card">
+    <div class="frame"><img src="previews/Neon-Nights.jpg" alt="Neon Nights preview"></div>
+    <h2>Neon Nights</h2>
+    <p>A rain-slick neon street in blue and magenta under a clean dark sky. Abstract light only, nothing to read, all mood.</p>
+    <div class="spec">TIME SIZE: MEDIUM OR DYNAMIC, TOP</div>
+    <a class="dl" href="faces/Neon-Nights.watchface" download>Download .watchface</a>
+  </div>
+</div>
+
+<section class="how">
+  <h2>How to install</h2>
+  <ol>
+    <li>Open this page in Safari on the iPhone paired with your Apple Watch.</li>
+    <li>Tap <strong>Download .watchface</strong> on the face you want, and allow the download.</li>
+    <li>Tap the downloaded file. The Watch app opens: tap <strong>Add to My Faces</strong>.</li>
+    <li>The face is now in your carousel, permanently. Swipe to it on the watch, or pick it in the Watch app under My Faces.</li>
+  </ol>
+</section>
+
+<footer>
+  Watchface Lab, a CorreaX project. How these are made, the reverse-engineered
+  .watchface format, and the builder live in the
+  <a href="https://github.com/fabioc-aloha/watchface-lab">project repository</a>.
+  Faces are Photos faces with no complications; artwork is generated in-house.
+</footer>
+</body>
+</html>
