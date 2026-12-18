@@ -10,7 +10,7 @@ Started 2026-12-18 after finding the public `.watchface` galleries
 (Buddywatch, Watchfacely) broken or dead. If the galleries are gone,
 make the faces yourself.
 
-**Live gallery: https://fabioc-aloha.github.io/watchface-lab/** - five themes with one-tap .watchface downloads, served from this repo's gh-pages branch. Verified live 2026-12-18; GitHub Pages serves the files as application/octet-stream and iOS installs them anyway (the Apple MIME type turned out not to be required in practice).
+**Live gallery: https://fabioc-aloha.github.io/watchface-lab/** - 27 faces in 7 themes with one-tap .watchface downloads, served from this repo's gh-pages branch. Verified live 2026-12-18; GitHub Pages serves the files as application/octet-stream and iOS installs them anyway (the Apple MIME type turned out not to be required in practice).
 
 ## How it works
 
