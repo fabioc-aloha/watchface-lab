@@ -1,0 +1,5 @@
+# The build template is a personal exported face (contains a personal
+# photo). It stays local; the builder needs it at template/Photos-template.watchface
+template/*.watchface
+build-tmp/
+__pycache__/
