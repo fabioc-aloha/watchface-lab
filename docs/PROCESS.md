@@ -203,12 +203,63 @@ Per face:
   lacks the Pages permission, 403). The Popular Faces Space can
   still link the gallery as its download source.
 
-## 10. Inventory (2026-12-18)
+## 10. The gallery (2026-12-18, later the same morning)
 
-- Repo: github.com/fabioc-aloha/watchface-lab (private)
+The faces needed a storefront, so the repo serves one itself:
+
+- Fabio enabled GitHub Pages in repo Settings (the API token
+  lacks the Pages permission; enabling it via the API returns
+  403). Source: the `gh-pages` branch, root folder.
+- Live at https://fabioc-aloha.github.io/watchface-lab/
+- The branch is a self-contained static site: `index.html`,
+  `banner.svg`, one preview JPG and one `.watchface` per face,
+  favicon set and Apple touch icon (rendered from the AI Theme
+  art mark), `.nojekyll`. No JavaScript.
+- Publishing is a full-tree Git Data API push of the staged site
+  folder to `gh-pages`; verification is a live fetch of the page
+  and HEAD checks on the icons and a face file.
+- Pages serves `.watchface` as `application/octet-stream`; iOS
+  installs from it anyway (verified with Emerald Forest, and by
+  the gallery page rendering and downloading on Fabio's iPhone).
+
+## 11. The theme production run (2026-12-18)
+
+After the gallery went live with 5 faces, production scaled by
+theme: six builders in parallel (AI, Tech, Places, Holidays,
+Icons, Nature), three faces each, all through the same builder,
+followed by a Britto set of four made the same way (solid color
+field on top in Britto style, patterned subject below). Total:
+27 faces in 7 themes.
+
+Quality gate: Fabio asked for a visual inspection of every image.
+All 27 artworks were inspected (labeled contact sheets per theme,
+plus individual views of the Britto set) against three checks:
+clean time zone on top, no baked-in text or numbers, correct
+subject. Result: 27 of 27 pass. One minor note: New Year
+Fireworks has bursts in the upper-middle, below a clean dark top
+strip. Two files are small because dark art compresses (Tech
+Robot Eye 1.29 MB, Icons Rock Legend 1.40 MB); their install
+spot-check is still pending and file size alone is not treated
+as a defect.
+
+## 12. Inventory (2026-12-18)
+
+- Repo: github.com/fabioc-aloha/watchface-lab (private). `main`
+  holds docs, artwork, faces, builder, brand assets. `gh-pages`
+  holds the gallery site.
 - Local: ~/workspace/projects/watchface-lab
-- Faces: AI Theme (installed, working). Bowtie Portrait (official
-  path, working, and the template source).
+- Gallery: https://fabioc-aloha.github.io/watchface-lab/ -
+  27 faces, 7 themes (AI, Tech, Places, Holidays, Icons, Nature,
+  Britto), favicon and Apple touch icon live.
+- Faces: 27 manufactured (all install-verified as a class by the
+  A-F recipe; AI Theme and Emerald Forest confirmed on the watch;
+  Robot Eye and Rock Legend spot-checks pending). Bowtie Portrait
+  (official path, working, and the template source).
 - Companion Space: Popular Faces (Muse Space) with the native
   recipes, photo artworks, and design guides.
 - Test files A-F are kept locally under `tests/`, out of git.
+- The template stays local and gitignored. Push tooling note:
+  full-tree push scripts ignore `.gitignore`; verify the tree
+  after any full-tree push (see section 4 history in the project
+  log: the template entered one early commit and was removed,
+  history rewritten, before the repo was shared anywhere).
