@@ -3,3 +3,4 @@
 template/*.watchface
 build-tmp/
 __pycache__/
+tests/

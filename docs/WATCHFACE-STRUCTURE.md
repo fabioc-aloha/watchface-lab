@@ -70,3 +70,32 @@ Conclusions:
   until the first rebuilt file is install-tested.
 - Do the snapshot PNGs need to match the bases for install, or are
   they preview-only? Assumed preview-only, regenerated anyway.
+
+## The rebuild recipe (solved 2026-12-18, test series A-F)
+
+Install tests on Fabio's Ultra 4, one variable at a time:
+
+| Test | Change vs template | Result |
+| --- | --- | --- |
+| A | Rezip only, contents byte-identical | Installs |
+| B | Base images swapped only | Installs, watch shows new art, Watch app gallery preview still shows the template photo |
+| C | B + regenerated snapshots | Installs |
+| D | B + flat black masks | **Rejected**: "not available with your current version of watchOS" |
+| E | C + masks derived from the artwork (luminance, blurred, original ICC + EXIF) | Installs |
+| F | E + fresh UUID identity (filenames + plist localIdentifier) | Installs, gallery preview correct everywhere |
+
+Rules that fall out of the series:
+
+1. **Masks must be real images.** Apple's masks carry 256 gray
+   levels plus an Apple gray ICC profile and EXIF. A constant-value
+   mask is rejected with the generic watchOS version error, which
+   is Apple's catch-all validation message, not a version problem.
+2. **The Watch app gallery preview resolves the plist
+   localIdentifier against the Photos library.** Keep the
+   template's ID and the gallery previews the template's photo,
+   while the watch itself renders the file's base images
+   correctly. Give every manufactured face a fresh UUID.
+3. Snapshots are not install-critical; regenerated ones pass.
+4. Zip packaging should mimic the template's per-entry metadata.
+   (Test A cleared the rezip path; the first failed build differed
+   in packaging AND masks, and D isolated masks as the cause.)

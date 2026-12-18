@@ -38,7 +38,7 @@ There are two production paths, both ending in a real `.watchface`:
 
 | Face | Theme | Path | Status |
 | --- | --- | --- | --- |
-| AI Theme | Glowing neural network, clean dark top for the time | Reverse-engineered | Built, install test pending |
+| AI Theme | Glowing neural network, clean dark top for the time | Reverse-engineered | Installed and working on Fabio's Ultra 4 |
 | Bowtie Portrait | Dog portrait, stacked time on empty left | Official (Photos export) | Working on Fabio's Ultra 4 |
 
 ## Companion Space
