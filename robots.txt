@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fabioc-aloha.github.io/watchface-lab/sitemap.xml
