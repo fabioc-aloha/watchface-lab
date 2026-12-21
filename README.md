@@ -19,6 +19,18 @@ framed preview for every face (frame mockup: CityPNG, keyed and
 composited by `scripts/` tooling; the keyed frame lives in
 `assets/frame-ultra-starlight.png`).*
 
+## Install a face on your watch
+
+1. On your iPhone, open the live gallery
+   (https://fabioc-aloha.github.io/watchface-lab/) or download any
+   `.watchface` file from `faces/` in this repo.
+2. Tap the file (in Safari downloads, Files, or Mail). The Watch app
+   opens with the face previewed.
+3. Tap **Add to My Faces**. The face installs on the paired watch as
+   a Photos face with the complications noted in the table below.
+   No app, account, or gallery service is involved, and the face
+   stays on the watch permanently.
+
 ## How it works
 
 There are two production paths, both ending in a real `.watchface`:
@@ -55,7 +67,7 @@ There are two production paths, both ending in a real `.watchface`:
   (410x502 points, artwork exported at 820x1004 px)
 - `faces/` - finished `.watchface` files, ready to tap-install
 - `template/` - a real face exported from the Watch app, used as the
-  build template (kept local, not in git: it contains a personal photo)
+  build template (its base image is a portrait of Fabio's dog Freddy)
 - `scripts/` - the builder
 - `docs/` - the reverse-engineering notes and design rules
 
@@ -152,3 +164,8 @@ as of 2026-12-18; Buddywatch down, Watchfacely 404).
 - File size is a weak health signal only: dark artwork compresses
   small (Robot Eye 1.29 MB, Rock Legend 1.40 MB) without being
   broken.
+
+## License
+
+MIT (see `LICENSE`), copyright Fabio Correa, for the builder code,
+documentation, and artwork in this repo.
