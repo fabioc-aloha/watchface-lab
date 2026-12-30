@@ -37,7 +37,9 @@ Started 2026-12-29.
 ## Device state
 
 - iPhone: iOS 27.4 beta 1 (Fábio, 2026-12-29). In range for the iPhone path.
-- Apple Watch Ultra 4: watchOS version **pending** (check Settings, General, About).
+- Apple Watch Ultra 4: watchOS 27.4, build 24S5531l (Fábio, 2026-12-29). Covered by the
+  newest pre-release's experimental watchOS 27.4 beta 1 support; the README's on-watch
+  guide tops out at 27.3 beta 1, so the iPhone sync path stays the primary route.
 
 ## Safety rails
 
@@ -77,3 +79,5 @@ Stage 2, at the Windows PC:
 - 2026-12-29: Project opened. Repo and Releases read and verified. Fábio confirmed iOS
   27.4 beta 1 on the iPhone. Guided install started; Stage 1 issued. Watch version and
   all install steps still pending.
+- 2026-12-29: Fábio reported the watch on watchOS 27.4 (24S5531l). Both devices are in
+  the newest pre-release's experimental range. Install steps still pending.
